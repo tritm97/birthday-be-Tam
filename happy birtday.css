@@ -1,0 +1,279 @@
+body {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  height: 200vh;
+}
+
+/* ============================
+   SECTION 1 – CANVAS PHÁO HOA
+   ============================ */
+.firework-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #111;
+  z-index: 1;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================
+   SECTION 2 – FULL IMAGE + TEXT
+   ============================ */
+.image-section {
+  position: relative;
+  top: 100vh;
+  width: 100%;
+  height: 100vh;
+  z-index: 2;
+  background: #000;
+}
+
+/* Ảnh full screen không bị cắt */
+.full-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Giữ nguyên tỷ lệ và không cắt ảnh */
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #000;
+  z-index: 1;
+}
+
+/* Overlay mờ để chữ dễ đọc (giữ nguyên nếu bạn muốn) */
+.image-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+/* Nội dung chữ */
+.image-content {
+  position: relative;
+  z-index: 3;
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  font-family: Verdana, sans-serif;
+}
+
+.image-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.image-content p {
+  font-size: 24px;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================
+   SCROLL INDICATOR
+   ============================ */
+.scroll-indicator {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  animation: bounce 2s infinite;
+  cursor: pointer;
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 30px;
+  height: 50px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 25px;
+  position: relative;
+}
+
+.scroll-indicator span::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  animation: scroll 2s infinite;
+}
+
+.scroll-indicator.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    opacity: 0;
+    top: 10px;
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    top: 30px;
+  }
+}
+
+/* ============================
+   FOOTER (NẾU CẦN)
+   ============================ */
+p.footer {
+  margin: 0 0;
+  position: fixed;
+  font: 16px Verdana;
+  color: #eee;
+  height: 25px;
+  top: calc(100vh - 30px);
+  text-shadow: 0 0 2px white;
+  z-index: 11;
+}
+
+p.footer a {
+  text-decoration: none;
+  color: #aaa;
+}
+
+span {
+  font-size: 11px;
+}
+
+p.footer > a:first-of-type {
+  font-size: 20px;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+  .image-content h1 {
+    font-size: 36px;
+  }
+
+  .image-content p {
+    font-size: 18px;
+    padding: 0 20px;
+  }
+
+  p.footer {
+    font-size: 14px;
+    top: calc(100vh - 25px);
+  }
+
+  p.footer > a:first-of-type {
+    font-size: 18px;
+  }
+
+  span {
+    font-size: 10px;
+  }
+}
+
+/* Mobile nhỏ */
+@media screen and (max-width: 480px) {
+  .image-section::before {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  .image-content {
+    padding: 30px 15px;
+  }
+
+  .image-content h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  .image-content p {
+    font-size: 16px;
+  }
+
+  .scroll-indicator span {
+    width: 24px;
+    height: 40px;
+  }
+
+  p.footer {
+    font-size: 12px;
+    top: calc(100vh - 20px);
+    padding: 0 10px;
+    width: calc(100% - 20px);
+    text-align: center;
+  }
+
+  p.footer > a:first-of-type {
+    font-size: 16px;
+  }
+
+  span {
+    font-size: 9px;
+    display: block;
+    margin-top: 2px;
+  }
+}
+
+/* Màn hình cực nhỏ hoặc landscape */
+@media screen and (max-height: 500px) {
+  .image-content h1 {
+    font-size: 24px;
+  }
+
+  .image-content p {
+    font-size: 14px;
+  }
+
+  p.footer {
+    font-size: 11px;
+    top: calc(100vh - 18px);
+  }
+
+  p.footer > a:first-of-type {
+    font-size: 14px;
+  }
+}
